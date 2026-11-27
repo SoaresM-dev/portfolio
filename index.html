@@ -97,9 +97,12 @@
 <noscript>
   <div class="wrap" style="padding:32px 0;border-bottom:1px solid #262b36">
     <h2>Murilo Soares — Desenvolvedor Full-Stack</h2>
-    <p>Estudante de Análise e Desenvolvimento de Sistemas, buscando estágio. Remoto ou híbrido.</p>
+    <p>Construo sistemas sob medida para demandas reais. Estudante de Análise e Desenvolvimento de Sistemas, buscando estágio. Remoto ou híbrido.</p>
     <p><strong>Projetos:</strong></p>
     <ul>
+      <li>Yla PDV: frente de caixa para Windows que vende sem internet, em uso em lojas desde outubro de 2026. Código fechado.</li>
+      <li>Painel Único: SaaS que junta vendas, estoque, maquininha, banco e planilhas de uma loja num painel só. Em produção, código fechado.</li>
+      <li>Sistema para restaurantes: o pedido vai do tablet da mesa à cozinha, ao garçom e ao painel da gerência. Em desenvolvimento.</li>
       <li><a href="https://github.com/SoaresM-dev/aiden">Aiden</a> — assistente de voz em português, 100% offline, numa máquina sem GPU. Python, FastAPI, 525 testes.</li>
       <li><a href="https://github.com/SoaresM-dev/consulta-cnpj">Consulta de CNPJ</a> — API em Node e TypeScript com cache, limite de uso e repetição seletiva. 35 testes.</li>
       <li><a href="https://github.com/SoaresM-dev/sql-trafego-pago">Modelagem e consultas de tráfego pago</a> — dez consultas de negócio em SQL, com a saída conferida pela CI.</li>
@@ -124,13 +127,13 @@
           <span data-i18n="hero.status">Disponível para estágio · início imediato</span>
         </p>
         <h1 class="hero__title">
-          <span data-i18n="hero.h1a">Construo sistemas que</span><br>
-          <span class="accent" data-i18n="hero.h1b">funcionam sob restrição real.</span>
+          <span data-i18n="hero.h1a">Construo sistemas</span><br>
+          <span class="accent" data-i18n="hero.h1b">sob medida para demandas reais.</span>
         </h1>
         <p class="hero__role"><span class="mono" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero__lede" data-i18n="hero.lede">
-          Estudante de Análise e Desenvolvimento de Sistemas. Escrevi um assistente de voz que roda
-          100% offline numa máquina sem GPU, e construo sites que existem para converter — não para enfeitar.
+          Estudante de Análise e Desenvolvimento de Sistemas. Fiz o Yla PDV, um frente de caixa para
+          Windows que vende sem internet e está em uso em lojas desde outubro de 2026.
         </p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#projetos"><span data-i18n="hero.ctaProjects">Ver projetos</span> <span class="btn__arrow">→</span></a>
@@ -152,12 +155,18 @@
     </div>
 
     <div class="wrap">
-      <ul class="metrics" id="metrics">
-        <li class="metric"><b class="metric__num" data-count="521">0</b><span class="metric__lbl" data-i18n="metric.tests">testes automatizados</span></li>
-        <li class="metric"><b class="metric__num" data-count="27">0</b><span class="metric__lbl" data-i18n="metric.skills">skills no assistente</span></li>
-        <li class="metric"><b class="metric__num" data-count="42" data-suffix="%">0</b><span class="metric__lbl" data-i18n="metric.latency">de queda na latência de resposta</span></li>
-        <li class="metric"><b class="metric__num" data-count="100" data-suffix="%">0</b><span class="metric__lbl" data-i18n="metric.offline">offline — sem API em nuvem</span></li>
-      </ul>
+      <ul class="metrics" id="metrics"></ul>
+    </div>
+  </section>
+
+  <!-- ==================== YLA PDV ==================== -->
+  <section id="yla-pdv" class="section destaque">
+    <div class="wrap">
+      <p class="sec-label mono"><span>00</span> <span data-i18n="sec.pdv">em produção</span></p>
+      <h2 class="sec-title" data-i18n="pdv.titulo">Yla PDV</h2>
+      <p class="sec-lede" data-i18n="pdv.lede">Frente de caixa para Windows que vende sem internet. Está em uso em lojas desde outubro de 2026.</p>
+      <div class="destaque__palco" id="pdvPalco"></div>
+      <p class="destaque__etiqueta mono" data-i18n="pdv.etiqueta">telas recriadas a partir do sistema · dados fictícios</p>
     </div>
   </section>
 
@@ -206,6 +215,7 @@
       </div>
       <div class="projects" id="projectsGrid"></div>
       <p class="empty mono" id="projectsEmpty" hidden data-i18n="projects.empty">nenhum projeto com essa tecnologia ainda.</p>
+      <div class="outros" id="outros"></div>
     </div>
   </section>
 

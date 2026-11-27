@@ -21,7 +21,7 @@
   if (lang !== 'pt' && lang !== 'en') lang = 'pt';
 
   let filter = null;
-  const openCards = new Set(['aiden']);
+  const openCards = new Set(['yla-pdv']);
 
   const t  = (k) => (I18N[lang] && I18N[lang][k]) || (I18N.pt[k] || k);
   const tx = (v) => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] ?? v.pt) : v;
@@ -35,9 +35,29 @@
     $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     $$('[data-lang-opt]').forEach(el => el.classList.toggle('is-on', el.dataset.langOpt === lang));
     $('#paletteInput').placeholder = lang === 'pt' ? 'Ir para, abrir, copiar…' : 'Go to, open, copy…';
-    renderStack(); renderProjects(); renderTimeline(); renderContact();
+    renderMetricas(); renderStack(); renderProjects(); renderOutros(); renderTimeline(); renderContact();
     startTyping(); runTerminal();
     store.set('lang', lang);
+  }
+
+  /* ---------------- métricas do topo ---------------- */
+  // Depois que os contadores rodam uma vez, trocar o idioma redesenha os
+  // valores finais em vez de contar do zero de novo.
+  let contou = false;
+  function renderMetricas() {
+    $('#metrics').innerHTML = METRICAS.map(m => m.texto
+      ? `<li class="metric"><b class="metric__num metric__num--texto">${esc(tx(m.texto))}</b><span class="metric__lbl">${esc(tx(m.rotulo))}</span></li>`
+      : `<li class="metric"><b class="metric__num" data-count="${m.n}"${m.sufixo ? ` data-suffix="${esc(m.sufixo)}"` : ''}>${contou ? fmtN(m.n, lang) + (m.sufixo || '') : '0'}</b><span class="metric__lbl">${esc(tx(m.rotulo))}</span></li>`
+    ).join('');
+  }
+
+  /* ---------------- outros trabalhos ---------------- */
+  function renderOutros() {
+    $('#outros').innerHTML = OUTROS.length
+      ? `<h3 class="outros__titulo mono">${esc(t('projects.others'))}</h3>
+         <ul class="outros__lista">${OUTROS.map(o => `<li class="reveal">${esc(tx(o.texto))}</li>`).join('')}</ul>`
+      : '';
+    observeReveals();
   }
 
   /* ---------------- stack ---------------- */
@@ -46,7 +66,10 @@
       <div class="stack__group reveal">
         <h3 class="stack__title">${tx(g.group)}</h3>
         <div class="stack__items">
-          ${g.items.map(i => `
+          ${g.items.map(i => i.pagina ? `
+            <span class="chip chip--pagina" tabindex="0">
+              ${esc(techLabel(i.n))}<span class="chip__where">${esc(tx(i.w))}</span>
+            </span>` : `
             <button class="chip${filter === i.n ? ' chip--on' : ''}${i.soon ? ' chip--soon' : ''}" data-tech="${esc(i.n)}">
               ${esc(techLabel(i.n))}<span class="chip__where">${esc(tx(i.w))}</span>
             </button>`).join('')}
@@ -169,15 +192,16 @@
 
   /* ---------------- contadores ---------------- */
   function runCounters() {
-    $$('.metric__num').forEach(el => {
+    contou = true;
+    $$('.metric__num[data-count]').forEach(el => {
       const target = parseInt(el.dataset.count, 10);
       const suffix = el.dataset.suffix || '';
-      if (REDUCED) { el.textContent = target + suffix; return; }
+      if (REDUCED) { el.textContent = fmtN(target, lang) + suffix; return; }
       const dur = 1200, t0 = performance.now();
       (function tick(now) {
         const p = Math.min((now - t0) / dur, 1);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + suffix;
+        el.textContent = fmtN(Math.round(target * eased), lang) + suffix;
         if (p < 1) requestAnimationFrame(tick);
       })(t0);
     });
@@ -210,8 +234,8 @@
   /* ---------------- paleta de comandos ---------------- */
   function commands() {
     const go = (id) => () => { document.getElementById(id).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); };
-    const secs = ['sobre', 'stack', 'projetos', 'trajeto', 'contato'];
-    const names = { sobre: 'nav.about', stack: 'nav.stack', projetos: 'nav.projects', trajeto: 'nav.path', contato: 'nav.contact' };
+    const secs = ['yla-pdv', 'sobre', 'stack', 'projetos', 'trajeto', 'contato'];
+    const names = { 'yla-pdv': 'nav.pdv', sobre: 'nav.about', stack: 'nav.stack', projetos: 'nav.projects', trajeto: 'nav.path', contato: 'nav.contact' };
     const list = secs.map(s => ({ label: t(names[s]), kind: t('palette.go'), run: go(s) }));
 
     list.push({ label: 'GitHub — @' + CONFIG.githubUser, kind: t('palette.open'), run: () => window.open(CONFIG.github, '_blank', 'noopener') });
@@ -289,6 +313,13 @@
   function openDemo(id) {
     const proj = PROJECTS.find(p => p.id === id);
     if (!proj) return;
+
+    // O PDV não abre modal: a demonstração dele é a seção de destaque.
+    if (proj.demoAncora) {
+      const alvo = document.getElementById(proj.demoAncora);
+      if (alvo) alvo.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
 
     demoAnterior = document.activeElement;
     const caixa = $('#demo');
