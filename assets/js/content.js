@@ -253,70 +253,6 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'convertta-sites',
-    demo: true,
-    featured: false,
-    year: '2025–2026',
-    status: { key: 'live', pt: 'entregue', en: 'delivered' },
-    name: 'Convertta — sites e landing pages',
-    tagline: {
-      pt: 'Páginas construídas em volta de uma métrica: conversão. E as campanhas que apontam para elas.',
-      en: 'Pages built around one metric: conversion. And the campaigns that point at them.'
-    },
-    tags: ['HTML', 'CSS', 'JavaScript', 'Design responsivo', 'Google Ads', 'Meta Ads', 'Conversão'],
-    stats: [
-      { v: '3', l: { pt: 'segmentos atendidos', en: 'segments served' } },
-      { v: '1', l: { pt: 'pessoa: página + campanha', en: 'person: page + campaign' } }
-    ],
-    problem: {
-      pt: 'Cliente com anúncio no ar e página que não converte queima verba todo dia. Na maioria dos casos a página e a campanha são feitas por gente diferente, que não conversa — e a promessa do anúncio não é a promessa da página.',
-      en: 'A client running ads with a page that does not convert burns budget every single day. Usually the page and the campaign are made by different people who never talk — and the ad promise is not the page promise.'
-    },
-    solution: {
-      pt: 'Landing pages single-page com estética dark high-end, escritas em HTML, CSS e JavaScript puros para carregar rápido em 3G. Estrutura fixa: uma promessa, uma prova, um botão. Peças construídas para SaaS, e-commerce e escritório de advocacia. As campanhas de Google e Meta Ads que trazem o tráfego são configuradas pela mesma pessoa que escreveu a página.',
-      en: 'Single-page dark, high-end landing pages written in plain HTML, CSS and JavaScript so they load fast on 3G. Fixed structure: one promise, one proof, one button. Pieces built for SaaS, e-commerce and a law firm. The Google and Meta Ads campaigns that bring the traffic are set up by the same person who wrote the page.'
-    },
-    result: {
-      pt: 'O que o anúncio promete é exatamente o que a página entrega, porque não há repasse entre duas equipes. É de onde vem minha leitura de produto: código julgado pelo resultado, não pelo tamanho.',
-      en: 'What the ad promises is exactly what the page delivers, because nothing is handed off between two teams. This is where my product instinct comes from: code judged by outcome, not by size.'
-    },
-    links: []
-  },
-  {
-    id: 'painel-convertta',
-    demo: true,
-    featured: true,
-    year: '2026',
-    status: { key: 'live', pt: 'código aberto', en: 'open source' },
-    name: { pt: 'Painel Convertta', en: 'Convertta Panel' },
-    tagline: {
-      pt: 'Aplicação full-stack para acompanhar leads e custo por lead das campanhas — construída porque eu precisava dela.',
-      en: 'Full-stack app to track leads and cost per lead across campaigns — built because I needed it.'
-    },
-    tags: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React', 'TypeScript', 'Docker', 'GitHub Actions', 'REST', 'Modelagem'],
-    stats: [
-      { v: '96', l: { pt: 'testes em CI', en: 'tests in CI' } },
-      { v: '3', l: { pt: 'entidades · escopo travado', en: 'entities · locked scope' } },
-      { v: 'JWT', l: { pt: 'autenticação', en: 'authentication' } },
-      { v: '1', l: { pt: 'comando para subir tudo', en: 'command to run it all' } }
-    ],
-    problem: {
-      pt: 'Leads e campanhas de vários clientes espalhados em planilhas. Descobrir o custo por lead de uma campanha específica custava meia hora de trabalho manual.',
-      en: 'Leads and campaigns for several clients scattered across spreadsheets. Finding the cost per lead of one campaign took half an hour of manual work.'
-    },
-    solution: {
-      pt: 'API em FastAPI sobre PostgreSQL com SQLAlchemy e migrações Alembic, autenticação JWT, front em React com TypeScript em modo estrito e Vite, e Docker Compose para subir tudo com um comando. Escopo deliberadamente travado em três entidades, um painel e um login — projeto que cresce sem parar é projeto que não sai.',
-      en: 'FastAPI over PostgreSQL with SQLAlchemy and Alembic migrations, JWT auth, a React + strict TypeScript front-end on Vite, and Docker Compose to bring it all up with one command. Scope deliberately locked at three entities, one dashboard and one login — a project that keeps growing is a project that never ships.'
-    },
-    result: {
-      pt: '120 testes rodando contra PostgreSQL na CI, cada um com banco limpo. Um deles existe só para travar o erro de fan-out: juntar campanhas e leads no mesmo JOIN multiplicaria o investimento pelo número de leads — defeito que só apareceria depois de o número já ter sido mostrado ao cliente. `docker compose up` sobe banco, migrações, dados de demonstração, API e painel.',
-      en: '120 tests running against PostgreSQL in CI, each with a clean database. One exists purely to pin down the fan-out bug: joining campaigns and leads in the same JOIN would multiply spend by the number of leads — a defect that would only surface after the number had been shown to the client. `docker compose up` brings up database, migrations, demo data, API and dashboard.'
-    },
-    links: [
-      { href: 'https://github.com/SoaresM-dev/painel-convertta', label: { pt: 'Repositório', en: 'Repository' } }
-    ]
-  },
-  {
     id: 'consulta-cnpj',
     demo: true,
     featured: false,
@@ -382,39 +318,6 @@ const PROJECTS = [
       { href: 'https://github.com/SoaresM-dev/sql-trafego-pago', label: { pt: 'Repositório', en: 'Repository' } }
     ]
   },
-  {
-    id: 'estruturas-c',
-    demo: true,
-    featured: false,
-    year: '2026',
-    status: { key: 'live', pt: 'código aberto', en: 'open source' },
-    name: { pt: 'Estruturas de dados em C', en: 'Data structures in C' },
-    tagline: {
-      pt: 'Biblioteca própria de listas, pilhas e filas com alocação dinâmica — o fundamento sem atalho.',
-      en: 'A hand-written library of lists, stacks and queues with dynamic allocation — fundamentals, no shortcuts.'
-    },
-    tags: ['C', 'Modelagem', 'GitHub Actions'],
-    stats: [
-      { v: '0', l: { pt: 'vazamentos, medidos no Valgrind', en: 'leaks, measured by Valgrind' } },
-      { v: '23', l: { pt: 'testes', en: 'tests' } },
-      { v: { pt: '2.358×', en: '2,358\u00d7' }, l: { pt: 'lista mais lenta que vetor', en: 'list slower than array' } }
-    ],
-    problem: {
-      pt: 'Framework esconde estrutura de dados. Quem só usa lista pronta não sabe o que acontece quando ela cresce.',
-      en: 'Frameworks hide data structures. If you only ever use a ready-made list, you do not know what happens when it grows.'
-    },
-    solution: {
-      pt: 'Vetor dinâmico, lista duplamente encadeada e fila circular, em C11 estrito, sem uma única extensão de compilador. As três existem porque a escolha entre elas é o assunto: o vetor tem acesso O(1), a lista tem inserção O(1) nas duas pontas, a fila circular troca um malloc por elemento por um arranjo reaproveitado e contíguo.',
-      en: 'Dynamic array, doubly linked list and circular queue, in strict C11 with no compiler extensions. All three exist because choosing between them is the point: the array has O(1) access, the list has O(1) insertion at both ends, and the circular queue trades one malloc per element for a reused, contiguous array.'
-    },
-    result: {
-      pt: '23 testes cobrindo os defeitos clássicos, não o caminho feliz: a cauda que fica pendurada quando a lista esvazia e volta a encher, e a fila que dá a volta no arranjo e sai fora de ordem. Valgrind com 82 alocações e 82 liberações, gcc e clang com -Werror, e uma bancada que mede o que a teoria promete — em 64 mil elementos, o acesso por índice na lista custa 2.358× o do vetor.',
-      en: '23 tests covering the classic defects rather than the happy path: the tail left dangling when a list empties and refills, and the queue wrapping around the array and coming out in the wrong order. Valgrind reports 82 allocations and 82 frees; gcc and clang both run with -Werror; and a benchmark measures what the theory promises — at 64k elements, indexed access on the list costs 2,358× the array.'
-    },
-    links: [
-      { href: 'https://github.com/SoaresM-dev/estruturas-c', label: { pt: 'Repositório', en: 'Repository' } }
-    ]
-  }
 ];
 
 /* ---------- trajetória ---------- */
