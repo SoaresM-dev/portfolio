@@ -1,0 +1,75 @@
+/* ============================================================
+   demos-animadas.css — telas recriadas dos sistemas de código fechado.
+   Baixado com as demos, no primeiro clique em "Demo". Cada sistema
+   mantém a cara dele: o Painel Único usa a fonte e os tokens do tema
+   claro do próprio Painel, com uma cor de marca fictícia.
+   ============================================================ */
+
+@font-face{
+  font-family:'Hanken Grotesk'; font-style:normal; font-weight:100 900; font-display:swap;
+  src:url('../fonts/hanken-grotesk-latin-wght.woff2') format('woff2');
+}
+
+/* ---------- Painel Único ---------- */
+.pu{
+  --pu-fundo:#f8fafc; --pu-sup:#ffffff; --pu-borda:#e2e8f0;
+  --pu-texto:#0f172a; --pu-medio:#475569; --pu-fraco:#64748b;
+  --pu-marca:#0f766e; --pu-marca-suave:#e6f4f2;
+  --pu-ok:#047857; --pu-atencao:#a16207; --pu-atencao-suave:#fffbeb; --pu-atencao-borda:#fde68a;
+  display:grid; grid-template-columns:150px minmax(0,1fr); min-height:420px;
+  border:1px solid var(--pu-borda); border-radius:12px; overflow:hidden;
+  background:var(--pu-fundo); color:var(--pu-texto);
+  font-family:'Hanken Grotesk', var(--sans); font-size:13px; line-height:1.35;
+}
+.pu-lado{ display:flex; flex-direction:column; gap:14px; padding:14px 10px; background:var(--pu-sup); border-right:1px solid var(--pu-borda); }
+.pu-marca{ margin:0; display:flex; align-items:center; gap:8px; font-weight:700; }
+.pu-logo{ flex:none; width:22px; height:22px; border-radius:6px; background:var(--pu-marca); }
+.pu-menu{ display:flex; flex-direction:column; gap:2px; }
+.pu-menu span{ padding:7px 10px; border-radius:7px; color:var(--pu-medio); font-weight:500; transition:background .25s, color .25s; }
+.pu-menu span.is-on{ background:var(--pu-marca-suave); color:var(--pu-marca); font-weight:600; }
+
+.pu-area{ position:relative; min-height:420px; }
+.pu-pagina{ position:absolute; inset:0; display:flex; flex-direction:column; gap:12px; padding:16px 18px; }
+.pu-topo{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.pu-topo h4{ margin:0; font-size:18px; letter-spacing:-.01em; }
+.pu-fraco{ color:var(--pu-fraco); font-size:12px; }
+
+.pu-kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.pu-kpi{ min-width:0; display:flex; flex-direction:column; gap:3px; padding:10px; background:var(--pu-sup); border:1px solid var(--pu-borda); border-radius:10px; }
+.pu-kpi span{ color:var(--pu-medio); font-size:11.5px; }
+.pu-kpi b{ font-size:17px; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pu-kpi small{ color:var(--pu-fraco); font-size:11px; }
+
+.pu-bloco{ flex:1; min-height:0; display:flex; flex-direction:column; gap:8px; padding:10px 12px; background:var(--pu-sup); border:1px solid var(--pu-borda); border-radius:10px; }
+.pu-bloco__titulo{ margin:0; font-weight:600; font-size:12.5px; }
+.pu-horas{ flex:1; min-height:90px; display:grid; grid-template-columns:repeat(9,1fr); gap:6px; align-items:end; }
+.pu-hora{ height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; }
+.pu-hora i{ display:block; width:100%; max-width:26px; border-radius:4px 4px 2px 2px; background:var(--pu-marca); transform-origin:bottom; }
+.pu-hora span{ font-size:10.5px; color:var(--pu-fraco); }
+
+.pu-alerta{ margin:0; padding:9px 12px; border-radius:9px; background:var(--pu-atencao-suave); border:1px solid var(--pu-atencao-borda); color:var(--pu-atencao); font-weight:600; }
+
+.pu-fontes{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.pu-fontes li{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; column-gap:10px; align-items:center;
+  padding:10px 12px; background:var(--pu-sup); border:1px solid var(--pu-borda); border-radius:10px;
+}
+.pu-ponto{ grid-row:1 / span 2; width:9px; height:9px; border-radius:50%; background:var(--pu-ok); }
+.pu-fontes b{ font-weight:600; }
+.pu-fontes li > span:not(.pu-ponto){ grid-column:2; color:var(--pu-medio); font-size:12px; }
+.pu-fontes small{ grid-column:3; grid-row:1 / span 2; color:var(--pu-fraco); font-size:11.5px; white-space:nowrap; }
+
+/* parado (movimento reduzido): as duas páginas, uma embaixo da outra */
+.pu--parado .pu-area{ min-height:0; }
+.pu--parado .pu-pagina{ position:static; }
+.pu--parado .pu-pagina + .pu-pagina{ border-top:1px solid var(--pu-borda); }
+
+@media (max-width: 640px){
+  .pu{ grid-template-columns:minmax(0,1fr); }
+  .pu-lado{ flex-direction:row; align-items:center; justify-content:space-between; padding:10px 12px; border-right:none; border-bottom:1px solid var(--pu-borda); }
+  .pu-menu{ flex-direction:row; }
+  .pu-menu span:last-child{ display:none; }
+  .pu-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pu-area{ min-height:560px; }
+  .pu--parado .pu-area{ min-height:0; }
+}

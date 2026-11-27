@@ -326,7 +326,7 @@ const PROJECTS = [
   },
   {
     id: 'painel-unico',
-    demo: false,
+    demo: true,
     featured: false,
     year: '2026',
     status: { key: 'live', pt: 'em produção', en: 'in production' },

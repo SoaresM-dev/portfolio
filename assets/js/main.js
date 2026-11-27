@@ -40,6 +40,8 @@
     store.set('lang', lang);
     // o destaque do PDV escuta este aviso para montar e para trocar os textos
     document.dispatchEvent(new CustomEvent('portfolio:idioma', { detail: { lang } }));
+    // uma demo aberta é montada de novo, já no idioma novo
+    if (demoAberta) { const id = demoAberta.id; closeDemo(); openDemo(id); }
   }
 
   /* ---------------- métricas do topo ---------------- */
@@ -296,13 +298,32 @@
       s.onerror = () => falha(new Error(src));
       document.head.appendChild(s);
     });
-    demosPromessa = um('assets/js/demos-sql.js')
-      .then(() => um('assets/js/demos.js'))
-      .catch((e) => { demosPromessa = null; throw e; });
+    // O CSS das demos animadas vem junto; se falhar, a demo abre sem estilo em vez de não abrir.
+    const estilo = (href) => new Promise((ok) => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      l.onload = ok;
+      l.onerror = ok;
+      document.head.appendChild(l);
+    });
+    demosPromessa = Promise.all([
+      estilo('assets/css/demos-animadas.css'),
+      um('assets/js/demos-sql.js')
+        .then(() => um('assets/js/demos.js'))
+        .then(() => um('assets/js/demos-animadas.js'))
+    ]).catch((e) => { demosPromessa = null; throw e; });
     return demosPromessa;
   }
 
   let demoAnterior = null;
+  // A demo aberta e a função que desmonta a animação dela (as demos animadas devolvem uma).
+  let demoAberta = null;
+
+  function desmontarDemo() {
+    if (demoAberta && demoAberta.desmontar) demoAberta.desmontar();
+    demoAberta = null;
+  }
 
   function openDemo(id) {
     const proj = PROJECTS.find(p => p.id === id);
@@ -336,7 +357,9 @@
       const selo = $('#demoSelo');
       selo.textContent = tx(d.selo); selo.hidden = false;
 
-      d.montar(corpo, { lang, tx, esc });
+      desmontarDemo();
+      const desmontar = d.montar(corpo, { lang, tx, esc });
+      demoAberta = { id, desmontar: typeof desmontar === 'function' ? desmontar : null };
 
       const nota = $('#demoNota');
       nota.textContent = '';
@@ -361,7 +384,10 @@
     caixa.hidden = true;
     /* Zerar o corpo não é faxina: enquanto o nó viver, um <iframe> de demo
        continua com a página de terceiro carregada e um temporizador de
-       animação continua rodando atrás do modal fechado. */
+       animação continua rodando atrás do modal fechado. As timelines do GSAP
+       são o mesmo caso: elas vivem no ticker, não no nó, e por isso desmontam
+       antes. */
+    desmontarDemo();
     $('#demoCorpo').textContent = '';
     document.body.classList.remove('is-locked');
     Movimento.retomar();

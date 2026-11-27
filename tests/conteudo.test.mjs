@@ -47,7 +47,7 @@ test('todo {pt, en} tem os dois lados, e o I18N tem as mesmas chaves', () => {
 });
 
 test('nenhum termo proibido no conteúdo, no HTML ou nas demos', () => {
-  const tudo = textos(C).join('\n') + ler('index.html') + ler('assets/js/demos.js') + ler('assets/js/destaque-pdv.js');
+  const tudo = textos(C).join('\n') + ler('index.html') + ler('assets/js/demos.js') + ler('assets/js/destaque-pdv.js') + ler('assets/js/demos-animadas.js');
   assert.equal(primeiro(tudo, PROIBIDOS), null);
 });
 
