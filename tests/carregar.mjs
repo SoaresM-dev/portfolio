@@ -4,6 +4,7 @@
 // objetos nascem neste mesmo contexto (o assert compara protótipos).
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
 
 const RAIZ = new URL('../', import.meta.url);
 
@@ -30,6 +31,19 @@ export function carregarDemos() {
   const janela = {};
   vm.runInThisContext(`(function (window, document) {\n${fonte}\n})`, { filename: 'demos' })(janela, {});
   return janela.DEMOS;
+}
+
+/** A pasta do repositório, como caminho do sistema. */
+export const PASTA = fileURLToPath(RAIZ);
+
+/* Termos que identificam clientes reais (nome de loja, de pessoa, valores e
+   produtos). Este repositório é público, então eles não podem morar num
+   arquivo versionado: ficam em tests/termos-locais.txt, fora do git, um por
+   linha. Sem esse arquivo, a conferência deles simplesmente não roda. */
+export function termosLocais() {
+  const rel = 'tests/termos-locais.txt';
+  if (!existe(rel)) return [];
+  return ler(rel).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 }
 
 /** Toda string de `x`, em profundidade. */

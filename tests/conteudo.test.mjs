@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { carregarConteudo, ler, textos } from './carregar.mjs';
+import { execSync } from 'node:child_process';
+import { carregarConteudo, ler, textos, termosLocais, PASTA } from './carregar.mjs';
 
 test('os três cards saíram da página', () => {
   const ids = carregarConteudo().PROJECTS.map((p) => p.id);
@@ -123,4 +124,25 @@ test('a frase antiga sumiu e a nova está nas metatags; o README fala das biblio
   assert.equal(primeiro(readme, /Zero dependências/), null);
   assert.match(readme, /GSAP/);
   assert.match(readme, /Lenis/);
+});
+
+// ---------- guarda: dado de cliente nunca vai para o repositório ----------
+test('nenhum arquivo versionado contém um termo de tests/termos-locais.txt', () => {
+  const termos = termosLocais().map((t) => t.toLowerCase());
+  if (!termos.length) return; // sem o arquivo local, não há o que conferir
+  const versionados = execSync('git ls-files', { cwd: PASTA }).toString().split(/\r?\n/)
+    .filter((f) => f && !f.startsWith('assets/vendor/') && !/\.(png|jpe?g|gif|woff2|pdf)$/i.test(f));
+  for (const arq of versionados) {
+    // sem as barras: um valor escrito como regex (9\.999,99) também conta
+    const texto = ler(arq).toLowerCase().replaceAll('\\', '');
+    const achados = termos.filter((t) => texto.includes(t)).length;
+    // a mensagem não repete o termo: a saída do teste também pode acabar em público
+    assert.equal(achados, 0, `${arq} contém ${achados} termo(s) da lista local`);
+  }
+});
+
+test('a página e as demos não contêm nenhum termo da lista local', () => {
+  const tudo = (textos(C).join('\n') + ler('index.html') + ler('assets/js/demos.js') + ler('assets/js/destaque-pdv.js') + ler('assets/js/demos-animadas.js')).toLowerCase();
+  const achados = termosLocais().filter((t) => tudo.includes(t.toLowerCase())).length;
+  assert.equal(achados, 0, `${achados} termo(s) da lista local na página`);
 });
