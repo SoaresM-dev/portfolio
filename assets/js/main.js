@@ -1,6 +1,6 @@
 /* ============================================================
    main.js — idioma, render, filtro, paleta de comandos.
-   Sem dependências.
+   Usa o content.js (conteúdo) e o movimento.js (rolagem e revelações).
    ============================================================ */
 (function () {
   'use strict';
@@ -208,32 +208,19 @@
   }
 
   /* ---------------- reveal ---------------- */
-  let revealObs = null;
-  function observeReveals() {
-    if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(e => e.classList.add('is-in')); return; }
-    if (!revealObs) {
-      revealObs = new IntersectionObserver((entries) => {
-        entries.forEach((e, n) => {
-          if (e.isIntersecting) {
-            setTimeout(() => e.target.classList.add('is-in'), REDUCED ? 0 : n * 55);
-            revealObs.unobserve(e.target);
-          }
-        });
-      }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
-    }
-    $$('.reveal:not(.is-in)').forEach(el => revealObs.observe(el));
-  }
+  // As revelações vivem no movimento.js, com GSAP; aqui só se avisa que há nó novo na página.
+  function observeReveals() { Movimento.revelar(); }
 
   /* ---------------- filtro ---------------- */
   function setFilter(tech) {
     filter = (filter === tech) ? null : tech;
     renderStack(); renderProjects();
-    if (filter) document.getElementById('projetos').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    if (filter) Movimento.irPara('#projetos');
   }
 
   /* ---------------- paleta de comandos ---------------- */
   function commands() {
-    const go = (id) => () => { document.getElementById(id).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); };
+    const go = (id) => () => Movimento.irPara('#' + id);
     const secs = ['yla-pdv', 'sobre', 'stack', 'projetos', 'trajeto', 'contato'];
     const names = { 'yla-pdv': 'nav.pdv', sobre: 'nav.about', stack: 'nav.stack', projetos: 'nav.projects', trajeto: 'nav.path', contato: 'nav.contact' };
     const list = secs.map(s => ({ label: t(names[s]), kind: t('palette.go'), run: go(s) }));
@@ -253,7 +240,7 @@
       label: tx(p.name), kind: lang === 'pt' ? 'Projeto' : 'Project',
       run: () => { openCards.add(p.id); filter = null; renderStack(); renderProjects();
                    const el = document.querySelector(`.card[data-id="${p.id}"]`);
-                   if (el) el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); }
+                   if (el) Movimento.irPara(el, { bloco: 'center' }); }
     }));
     return list;
   }
@@ -262,12 +249,17 @@
 
   function openPalette() {
     palCmds = commands(); palSel = 0;
+    if ($('#palette').hidden) Movimento.pausar();
     $('#palette').hidden = false;
     $('#paletteInput').value = '';
     drawPalette('');
     $('#paletteInput').focus();
   }
-  function closePalette() { $('#palette').hidden = true; }
+  function closePalette() {
+    if ($('#palette').hidden) return;
+    $('#palette').hidden = true;
+    Movimento.retomar();
+  }
 
   function drawPalette(q) {
     const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -316,8 +308,7 @@
 
     // O PDV não abre modal: a demonstração dele é a seção de destaque.
     if (proj.demoAncora) {
-      const alvo = document.getElementById(proj.demoAncora);
-      if (alvo) alvo.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+      Movimento.irPara('#' + proj.demoAncora);
       return;
     }
 
@@ -328,6 +319,7 @@
     $('#demoNota').hidden = true;
     $('#demoCorpo').textContent = '';
     $('#demoCorpo').appendChild(document.createTextNode(t('demo.loading')));
+    if (caixa.hidden) Movimento.pausar();
     caixa.hidden = false;
     document.body.classList.add('is-locked');
     $('#demoFechar').focus();
@@ -370,6 +362,7 @@
        animação continua rodando atrás do modal fechado. */
     $('#demoCorpo').textContent = '';
     document.body.classList.remove('is-locked');
+    Movimento.retomar();
     if (demoAnterior && demoAnterior.isConnected) demoAnterior.focus();
     demoAnterior = null;
   }
@@ -491,5 +484,6 @@
     bind();
     applyLang();
     observeReveals();
+    Movimento.entradaDoTopo();
   });
 })();

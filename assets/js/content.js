@@ -215,6 +215,8 @@ const STACK = [
     { n: 'Electron',   w: { pt: 'O Yla PDV instalado no Windows', en: 'Yla PDV installed on Windows' } },
     { n: 'Next.js',    w: { pt: 'Painel Único, com CSP sem estilo inline', en: 'Painel Único, with a CSP that bans inline styles' } },
     { n: 'Tailwind',   w: { pt: 'Tokens de tema no Yla PDV e no Painel Único', en: 'Theme tokens in Yla PDV and Painel Único' } },
+    { n: 'GSAP',      w: { pt: 'Animações de rolagem desta página', en: 'Scroll animations on this page' }, pagina: true },
+    { n: 'Lenis',     w: { pt: 'Rolagem suave desta página', en: 'Smooth scrolling on this page' }, pagina: true },
     { n: 'Acessibilidade', w: { pt: 'Navegação por teclado e foco visível nesta página', en: 'Keyboard navigation and visible focus on this page' }, pagina: true },
     { n: 'Design responsivo', w: { pt: 'Esta página, do celular ao monitor', en: 'This page, from phone to desktop' }, pagina: true }
   ]},

@@ -53,6 +53,7 @@
 }
 </script>
 
+<link rel="stylesheet" href="assets/vendor/lenis.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2308090b'/><text y='68' x='50' text-anchor='middle' font-family='monospace' font-size='46' font-weight='700' fill='%2322d3ee'>MS</text></svg>">
 </head>
@@ -127,8 +128,8 @@
           <span data-i18n="hero.status">Disponível para estágio · início imediato</span>
         </p>
         <h1 class="hero__title">
-          <span data-i18n="hero.h1a">Construo sistemas</span><br>
-          <span class="accent" data-i18n="hero.h1b">sob medida para demandas reais.</span>
+          <span class="linha"><span data-i18n="hero.h1a">Construo sistemas</span></span><br>
+          <span class="linha"><span class="accent" data-i18n="hero.h1b">sob medida para demandas reais.</span></span>
         </h1>
         <p class="hero__role"><span class="mono" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero__lede" data-i18n="hero.lede">
@@ -252,7 +253,7 @@
 <!-- ==================== DEMONSTRAÇÕES ==================== -->
 <!-- O conteúdo é montado em JavaScript, por `assets/js/demos.js`, que só é
      baixado no primeiro clique em "Demo". Aqui fica só a moldura. -->
-<div class="demo" id="demo" hidden>
+<div class="demo" id="demo" hidden data-lenis-prevent>
   <div class="demo__scrim" data-demo-close></div>
   <div class="demo__box" role="dialog" aria-modal="true" aria-labelledby="demoTitulo">
     <header class="demo__top">
@@ -266,7 +267,7 @@
 </div>
 
 <!-- ==================== PALETA DE COMANDOS ==================== -->
-<div class="palette" id="palette" hidden>
+<div class="palette" id="palette" hidden data-lenis-prevent>
   <div class="palette__scrim" data-close></div>
   <div class="palette__box" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
     <div class="palette__field">
@@ -280,7 +281,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/content.js"></script>
+<script src="assets/js/movimento.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
