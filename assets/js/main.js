@@ -38,6 +38,8 @@
     renderMetricas(); renderStack(); renderProjects(); renderOutros(); renderTimeline(); renderContact();
     startTyping(); runTerminal();
     store.set('lang', lang);
+    // o destaque do PDV escuta este aviso para montar e para trocar os textos
+    document.dispatchEvent(new CustomEvent('portfolio:idioma', { detail: { lang } }));
   }
 
   /* ---------------- métricas do topo ---------------- */

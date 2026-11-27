@@ -461,6 +461,121 @@ const OUTROS = [
   }
 ];
 
+/* ---------- destaque do Yla PDV ----------
+   Cada capítulo mostra uma tela da janela do PDV. As telas são recriadas
+   em HTML, e todo produto e valor delas é fictício, de uma loja genérica. */
+const PDV_DESTAQUE = [
+  {
+    id: 'cadastro', tela: 'cadastro',
+    titulo: { pt: 'Produto sem cadastro não trava a fila', en: 'An unregistered product does not hold up the line' },
+    funcao: {
+      pt: 'Se o código lido não existe, o caixa cadastra o produto ali mesmo e a venda segue.',
+      en: 'If the scanned code does not exist, the cashier registers the product right there and the sale goes on.'
+    },
+    engenharia: {
+      pt: 'A busca por nome usa FTS5 num SQLite local, cifrado com SQLCipher. Funciona igual com ou sem internet.',
+      en: 'Name search runs on FTS5 in a local SQLite database encrypted with SQLCipher. It works the same with or without internet.'
+    }
+  },
+  {
+    id: 'venda', tela: 'venda',
+    titulo: { pt: 'Leitor, teclado ou mouse', en: 'Scanner, keyboard or mouse' },
+    funcao: {
+      pt: 'O leitor lança o item na hora, e as funções do caixa têm atalho de teclado.',
+      en: 'The scanner adds the item right away, and the register functions have keyboard shortcuts.'
+    },
+    engenharia: {
+      pt: 'Caixa e servidor validam os dados com os mesmos contratos em Zod, e parte das regras passa por testes de propriedade com fast-check.',
+      en: 'The register and the server validate data with the same Zod contracts, and some of the rules go through property tests with fast-check.'
+    }
+  },
+  {
+    id: 'troco', tela: 'pagamento',
+    titulo: { pt: 'Troco na tela, gaveta aberta', en: 'Change on screen, drawer open' },
+    funcao: {
+      pt: 'O troco aparece assim que o valor recebido entra, e a gaveta abre em seguida.',
+      en: 'The change shows up as soon as the amount received is entered, and the drawer opens right after.'
+    },
+    engenharia: {
+      pt: 'A gaveta abre por um comando enviado ao spooler de impressão do Windows.',
+      en: 'The drawer opens through a command sent to the Windows print spooler.'
+    }
+  },
+  {
+    id: 'financeiro', tela: 'periodo',
+    titulo: { pt: 'O dia e a semana, sem sair do caixa', en: 'The day and the week, without leaving the register' },
+    funcao: {
+      pt: 'Vendas por período e ticket médio saem direto do caixa.',
+      en: 'Sales by period and the average ticket come straight from the register.'
+    },
+    engenharia: {
+      pt: 'Os relatórios saem do banco do próprio caixa, então funcionam sem internet.',
+      en: 'Reports come from the register database itself, so they work without internet.'
+    }
+  },
+  {
+    id: 'offline', tela: 'rede',
+    titulo: { pt: 'Caiu a internet, a venda continua', en: 'The internet drops, the sale goes on' },
+    funcao: {
+      pt: 'O caixa guarda a venda e mostra quanto falta enviar. Quando a rede volta, ele envia sozinho.',
+      en: 'The register keeps the sale and shows what is still waiting to be sent. When the network comes back, it sends it on its own.'
+    },
+    engenharia: {
+      pt: 'Cada venda vira um fato com número de sequência sem buraco. Quando a rede volta, o caixa envia os fatos guardados para o servidor, em Fastify e Postgres.',
+      en: 'Every sale becomes a fact with a gapless sequence number. When the network comes back, the register sends the stored facts to the server, built on Fastify and Postgres.'
+    }
+  }
+];
+
+/* Valores em centavos. As contas fecham: os testes conferem. */
+const PDV_TELAS = {
+  venda: [
+    { nome: { pt: 'CABO USB-C 1 M', en: 'USB-C CABLE 1 M' }, qtd: 2, preco: 2500 },
+    { nome: { pt: 'GARRAFA TÉRMICA 500 ML', en: 'THERMAL BOTTLE 500 ML' }, qtd: 1, preco: 5990 },
+    { nome: { pt: 'CADERNO 96 FOLHAS', en: '96-PAGE NOTEBOOK' }, qtd: 1, preco: 1850 }
+  ],
+  pagamento: { recebido: 15000, troco: 2160 },
+  cadastro: { codigo: '7890000000017', nome: { pt: 'FONE DE OUVIDO P2', en: 'WIRED EARPHONES' }, preco: 3490 },
+  periodo: {
+    dias: [
+      { dia: { pt: 'seg', en: 'Mon' }, valor: 81240 },
+      { dia: { pt: 'ter', en: 'Tue' }, valor: 64510 },
+      { dia: { pt: 'qua', en: 'Wed' }, valor: 93000 },
+      { dia: { pt: 'qui', en: 'Thu' }, valor: 70125 },
+      { dia: { pt: 'sex', en: 'Fri' }, valor: 120480 },
+      { dia: { pt: 'sáb', en: 'Sat' }, valor: 151730 },
+      { dia: { pt: 'dom', en: 'Sun' }, valor: 0 }
+    ],
+    total: 581085,
+    vendas: 122
+  },
+  rede: [
+    { pt: 'Sincronizado há 2 s', en: 'Synced 2 s ago' },
+    { pt: 'Sem internet desde 14h02 · 1 venda guardada neste caixa', en: 'Offline since 2:02 pm · 1 sale kept on this register' },
+    { pt: 'Enviando…', en: 'Sending…' },
+    { pt: 'Sincronizado agora', en: 'Synced just now' }
+  ],
+  rotulos: {
+    semCadastro: { pt: 'Produto sem cadastro', en: 'Unregistered product' },
+    nome: { pt: 'Nome', en: 'Name' },
+    preco: { pt: 'Preço', en: 'Price' },
+    salvarVender: { pt: 'Salvar e vender', en: 'Save and sell' },
+    adicionado: { pt: 'Adicionado à venda', en: 'Added to the sale' },
+    total: { pt: 'Total', en: 'Total' },
+    leia: { pt: 'Leia o código ou busque o produto · F2', en: 'Scan the code or search the product · F2' },
+    recebido: { pt: 'Recebido em dinheiro', en: 'Received in cash' },
+    troco: { pt: 'Troco', en: 'Change' },
+    gaveta: { pt: 'Gaveta aberta', en: 'Drawer open' },
+    vendasPeriodo: { pt: 'Vendas por período · esta semana', en: 'Sales by period · this week' },
+    totalSemana: { pt: 'Total da semana', en: 'Week total' },
+    vendas: { pt: 'Vendas', en: 'Sales' },
+    ticket: { pt: 'Ticket médio', en: 'Average ticket' },
+    fila: { pt: 'Vendas guardadas neste caixa', en: 'Sales kept on this register' },
+    vendaSegue: { pt: 'A venda continua mesmo sem rede.', en: 'Selling goes on even without a network.' },
+    porDentro: { pt: 'por dentro', en: 'under the hood' }
+  }
+};
+
 /* ---------- trajetória ---------- */
 const TIMELINE = [
   {

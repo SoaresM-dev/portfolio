@@ -9,7 +9,9 @@
 (function () {
   'use strict';
 
-  const OFFSET = -96; // a altura da nav fixa, a mesma do scroll-padding-top do CSS
+  // A nav fixa tem 96 px. O Lenis já desconta o scroll-padding-top do CSS (96px) sozinho,
+  // então o offset dele fica em zero: descontar de novo parava a seção 192 px abaixo do topo.
+  const NAV = 96;
   const prefereReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const temBibliotecas = !!(window.gsap && window.ScrollTrigger && window.Lenis);
   const ligado = temBibliotecas && !prefereReduzido;
@@ -23,8 +25,8 @@
 
   if (ligado) {
     document.documentElement.classList.add('com-movimento');
-    // anchors: os links "#secao" da página passam pelo Lenis, já com o desconto da nav
-    lenis = new Lenis({ anchors: { offset: OFFSET } });
+    // anchors: os links "#secao" da página passam pelo Lenis, que desconta a nav pelo scroll-padding-top
+    lenis = new Lenis({ anchors: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((tempo) => lenis.raf(tempo * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -47,7 +49,8 @@
       // main.js desenhar as seções, a medida ainda é a da página vazia, e o destino
       // ficaria preso nela: é o que acontecia ao abrir a página em "#contato".
       lenis.resize();
-      const offset = centro ? -(window.innerHeight / 2 - el.getBoundingClientRect().height / 2) : OFFSET;
+      // sem offset, o elemento para a NAV px do topo; no centro, desloca a diferença
+      const offset = centro ? NAV - (window.innerHeight / 2 - el.getBoundingClientRect().height / 2) : 0;
       lenis.scrollTo(el, { offset, immediate: !!opcoes.imediato, force: true });
     } else {
       el.scrollIntoView({ behavior: prefereReduzido || opcoes.imediato ? 'auto' : 'smooth', block: centro ? 'center' : 'start' });
@@ -120,12 +123,22 @@
   /* Quando tudo carregou (o main.js já desenhou as seções e as fontes
      chegaram), recalcula as posições e, se a página abriu numa âncora,
      vai até ela de novo: o conteúdo acima dela só existe depois do JS. */
+  // As fontes podem terminar de carregar depois do salto e empurrar o conteúdo;
+  // enquanto a pessoa não mexer na página, o salto se refaz para continuar certo.
+  let pessoaMexeu = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((evento) =>
+    window.addEventListener(evento, () => { pessoaMexeu = true; }, { once: true, passive: true }));
+
+  function irParaAncora() {
+    agendarRefresh();
+    if (location.hash.length > 1 && !pessoaMexeu) irPara(location.hash, { imediato: true });
+  }
+
   window.addEventListener('load', () => {
     const pronto = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    pronto.then(() => {
-      agendarRefresh();
-      if (location.hash.length > 1) irPara(location.hash, { imediato: true });
-    });
+    pronto.then(irParaAncora);
+    if (document.fonts) document.fonts.addEventListener('loadingdone', irParaAncora);
+    setTimeout(irParaAncora, 700);
   });
 
   window.Movimento = {

@@ -47,7 +47,7 @@ test('todo {pt, en} tem os dois lados, e o I18N tem as mesmas chaves', () => {
 });
 
 test('nenhum termo proibido no conteúdo, no HTML ou nas demos', () => {
-  const tudo = textos(C).join('\n') + ler('index.html') + ler('assets/js/demos.js');
+  const tudo = textos(C).join('\n') + ler('index.html') + ler('assets/js/demos.js') + ler('assets/js/destaque-pdv.js');
   assert.equal(primeiro(tudo, PROIBIDOS), null);
 });
 
@@ -88,4 +88,28 @@ test('toda chave data-i18n do HTML existe nos dois idiomas', () => {
     assert.ok(k in C.I18N.pt, k);
     assert.ok(k in C.I18N.en, k);
   }
+});
+
+// ---------- Tarefa 4: destaque do Yla PDV ----------
+test('destaque do PDV: cinco capítulos na ordem do desenho', () => {
+  assert.deepEqual(C.PDV_DESTAQUE.map((c) => c.id), ['cadastro', 'venda', 'troco', 'financeiro', 'offline']);
+  assert.deepEqual(C.PDV_DESTAQUE.map((c) => c.tela), ['cadastro', 'venda', 'pagamento', 'periodo', 'rede']);
+});
+
+test('as contas das telas fecham', () => {
+  const T = C.PDV_TELAS;
+  const total = T.venda.reduce((s, i) => s + i.qtd * i.preco, 0);
+  assert.equal(total, 12840);
+  assert.equal(T.pagamento.recebido - total, T.pagamento.troco);
+  assert.equal(T.periodo.dias.reduce((s, d) => s + d.valor, 0), T.periodo.total);
+  assert.equal(T.rede.length, 4);
+});
+
+test('a etiqueta de tela recriada', () => {
+  assert.equal(C.I18N.pt['pdv.etiqueta'], 'telas recriadas a partir do sistema · dados fictícios');
+  assert.equal(C.I18N.en['pdv.etiqueta'], 'screens recreated from the system · fictional data');
+});
+
+test('o destaque do PDV não cita o Painel Único', () => {
+  assert.equal(primeiro(JSON.stringify(C.PDV_DESTAQUE) + ler('assets/js/destaque-pdv.js'), /Painel [ÚU]nico/), null);
 });
