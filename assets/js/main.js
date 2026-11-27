@@ -319,6 +319,12 @@
   let demoAnterior = null;
   // A demo aberta e a função que desmonta a animação dela (as demos animadas devolvem uma).
   let demoAberta = null;
+  // Cada abertura ganha um número. O carregamento das demos é assíncrono: se o
+  // modal foi fechado, ou outra demo foi pedida enquanto os arquivos chegavam,
+  // o pedido velho não monta nada (antes ele montava no modal escondido, deixava
+  // a animação rodando e reabria o modal na troca de idioma).
+  let pedidoDemo = 0;
+  const pedidoVencido = (pedido) => pedido !== pedidoDemo || $('#demo').hidden;
 
   function desmontarDemo() {
     if (demoAberta && demoAberta.desmontar) demoAberta.desmontar();
@@ -347,7 +353,9 @@
     document.body.classList.add('is-locked');
     $('#demoFechar').focus();
 
+    const pedido = ++pedidoDemo;
     carregarDemos().then(() => {
+      if (pedidoVencido(pedido)) return;
       const d = (window.DEMOS || {})[id];
       const corpo = $('#demoCorpo');
       corpo.textContent = '';
@@ -367,6 +375,7 @@
       nota.appendChild(document.createTextNode(tx(d.nota)));
       nota.hidden = false;
     }).catch(() => {
+      if (pedidoVencido(pedido)) return;
       const corpo = $('#demoCorpo');
       corpo.textContent = '';
       corpo.appendChild(document.createTextNode(t('demo.failed') + ' '));
