@@ -26,3 +26,5 @@ _*.log
 assets/murilo-soares-cv.pdf
 *.patch
 
+_*.html
+_*.png

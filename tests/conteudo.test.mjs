@@ -113,3 +113,14 @@ test('a etiqueta de tela recriada', () => {
 test('o destaque do PDV não cita o Painel Único', () => {
   assert.equal(primeiro(JSON.stringify(C.PDV_DESTAQUE) + ler('assets/js/destaque-pdv.js'), /Painel [ÚU]nico/), null);
 });
+
+// ---------- Tarefa 7: metatags e README ----------
+test('a frase antiga sumiu e a nova está nas metatags; o README fala das bibliotecas', () => {
+  const html = ler('index.html');
+  assert.equal(primeiro(html + textos(C).join(' '), /restrição real|real constraints/i), null);
+  assert.match(html, /<meta property="og:description" content="[^"]*sob medida para demandas reais/);
+  const readme = ler('README.md');
+  assert.equal(primeiro(readme, /Zero dependências/), null);
+  assert.match(readme, /GSAP/);
+  assert.match(readme, /Lenis/);
+});
