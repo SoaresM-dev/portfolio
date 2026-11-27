@@ -129,9 +129,15 @@
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((evento) =>
     window.addEventListener(evento, () => { pessoaMexeu = true; }, { once: true, passive: true }));
 
+  // Ao recarregar ou voltar no histórico, o navegador devolve a pessoa ao ponto em
+  // que ela estava. A âncora que ficou no endereço (de um clique na nav, por
+  // exemplo) não pode passar por cima disso e jogá-la de volta para a seção.
+  const navegacao = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  const voltaAoLugar = navegacao.type === 'reload' || navegacao.type === 'back_forward';
+
   function irParaAncora() {
     agendarRefresh();
-    if (location.hash.length > 1 && !pessoaMexeu) irPara(location.hash, { imediato: true });
+    if (location.hash.length > 1 && !pessoaMexeu && !voltaAoLugar) irPara(location.hash, { imediato: true });
   }
 
   window.addEventListener('load', () => {
