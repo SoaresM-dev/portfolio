@@ -73,3 +73,65 @@
   .pu-area{ min-height:560px; }
   .pu--parado .pu-area{ min-height:0; }
 }
+
+/* ---------- Sistema para restaurantes ----------
+   Sem marca nenhuma: papel, carvão e terracota, com a cozinha no escuro. */
+.rs{
+  --rs-papel:#f5efe6; --rs-carvao:#1f1a17; --rs-suave:#6b5e53; --rs-linha:rgba(31,26,23,.14);
+  --rs-terracota:#b5532c; --rs-verde:#2f6b4f; --rs-cozinha:#1c1f1d; --rs-ticket:#f6d77a;
+  display:flex; flex-direction:column; gap:14px; padding:16px; border-radius:12px;
+  background:var(--rs-papel); color:var(--rs-carvao); font-family:var(--sans); font-size:13px; line-height:1.35;
+}
+.rs-etapas{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.rs-etapas li{ padding-top:8px; border-top:3px solid var(--rs-linha); color:var(--rs-suave); font-size:12px; font-weight:600; transition:border-color .3s, color .3s; }
+.rs-etapas li.is-on{ border-color:var(--rs-terracota); color:var(--rs-carvao); }
+.rs-palco{ position:relative; height:330px; }
+.rs-cena{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+.rs-legenda{ margin:0; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--rs-suave); }
+
+.rs-aparelho{ background:#fff; color:var(--rs-carvao); border:10px solid var(--rs-carvao); border-radius:18px; box-shadow:0 18px 40px -18px rgba(31,26,23,.5); }
+.rs-tablet{ width:min(380px,100%); padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+.rs-monitor{ width:min(520px,100%); padding:12px; border-width:8px; border-radius:10px; background:var(--rs-cozinha); color:#f3efe8; }
+.rs-celular{ width:210px; min-height:250px; padding:16px 12px; border-radius:26px; display:flex; flex-direction:column; gap:10px; background:#faf7f2; }
+.rs-painel{ width:min(500px,100%); padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; border-width:8px; border-radius:12px; }
+
+.rs-titulo{ margin:0; font-weight:700; font-size:14px; }
+.rs-lista{ list-style:none; margin:0; padding:0; }
+.rs-lista li{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--rs-linha); }
+.rs-lista b{ font-family:var(--mono); font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rs-lista--curta li{ font-size:12px; }
+.rs-botao{ margin:4px 0 0; padding:9px 12px; border-radius:9px; background:var(--rs-terracota); color:#fff; font-weight:700; text-align:center; }
+.rs-ok{ margin:0; color:var(--rs-verde); font-weight:700; text-align:center; }
+.rs-ok::before{ content:'✓ '; }
+
+.rs-colunas{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.rs-coluna{ display:flex; flex-direction:column; gap:8px; min-height:170px; padding:8px; border-radius:8px; background:rgba(255,255,255,.05); }
+.rs-coluna > span{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#b9b2a6; }
+.rs-ticket{ display:flex; flex-direction:column; gap:4px; padding:9px 10px; border-radius:6px; background:var(--rs-ticket); color:var(--rs-carvao); box-shadow:0 6px 14px -8px rgba(0,0,0,.6); }
+.rs-ticket small{ font-size:11px; line-height:1.4; }
+
+.rs-notificacao{ display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:12px; background:var(--rs-carvao); color:#fff; }
+.rs-notificacao small{ color:#cfc6bb; font-size:11px; }
+
+.rs-total, .rs-divide{ display:flex; justify-content:space-between; gap:10px; font-weight:700; }
+.rs-total b, .rs-divide b{ font-family:var(--mono); font-weight:600; white-space:nowrap; }
+.rs-divide{ padding:8px 10px; border-radius:8px; background:#eef6f1; color:var(--rs-verde); }
+
+.rs-kpi{ display:flex; flex-direction:column; gap:4px; padding:12px; border-radius:10px; background:var(--rs-papel); border:1px solid var(--rs-linha); }
+.rs-kpi span{ font-size:11.5px; color:var(--rs-suave); }
+.rs-kpi b{ font-size:20px; letter-spacing:-.02em; }
+.rs-kpi--largo{ grid-column:1 / -1; }
+
+/* parado (movimento reduzido): as cinco etapas, uma embaixo da outra */
+.rs--parado .rs-palco{ height:auto; display:flex; flex-direction:column; gap:22px; }
+.rs--parado .rs-cena{ position:static; }
+.rs--parado .rs-etapas li{ border-color:var(--rs-terracota); color:var(--rs-carvao); }
+
+@media (max-width: 640px){
+  .rs{ padding:12px; }
+  .rs-etapas li{ font-size:10.5px; }
+  .rs-palco{ height:360px; }
+  .rs-colunas{ gap:6px; }
+  .rs-coluna{ min-height:150px; padding:6px; }
+  .rs-ticket small{ display:none; }
+}

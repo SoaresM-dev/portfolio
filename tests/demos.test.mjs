@@ -28,3 +28,13 @@ test('demos-animadas.js não cita Yla nem PDV', () => {
   const achado = (ler('assets/js/demos-animadas.js').match(/Yla|PDV/) || [null])[0];
   assert.equal(achado, null);
 });
+
+// ---------- Tarefa 6: demo do sistema para restaurantes ----------
+test('restaurante: etiqueta e a conta da mesa que fecha', () => {
+  const d = carregarDemos().restaurante;
+  assert.ok(d, 'demo restaurante registrada');
+  assert.deepEqual({ pt: d.selo.pt, en: d.selo.en }, ETIQUETA);
+  const total = d.dados.itens.reduce((s, i) => s + i.qtd * i.preco, 0);
+  assert.equal(total, 9870);
+  assert.equal(d.dados.porPessoa, total / 2);
+});

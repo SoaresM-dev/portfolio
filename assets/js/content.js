@@ -357,7 +357,7 @@ const PROJECTS = [
   },
   {
     id: 'restaurante',
-    demo: false,
+    demo: true,
     featured: false,
     year: '2026',
     status: { key: 'wip', pt: 'em desenvolvimento', en: 'in progress' },
